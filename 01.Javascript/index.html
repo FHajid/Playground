@@ -1,11 +1,49 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Belajar JavaScript Sederhana</title>
+  <style>
+    /* Gaya tampilan halaman (CSS) agar terlihat rapi */
+    body {
+      font-family: sans-serif;
+      text-align: center;
+      margin-top: 100px;
+      background-color: #f4f4f9;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+  </style>
 </head>
 <body>
-    
+
+  <h1 id="text-utama">Halo, Selamat Datang!</h1>
+  <p>Klik tombol di bawah untuk melihat keajaiban JavaScript.</p>
+  
+  <button onclick="ubahTeks()">Klik Di Sini</button>
+
+  <script>
+    // Ini adalah fungsi JavaScript yang akan berjalan saat tombol diklik
+    function ubahTeks() {
+      // 1. Mencari elemen HTML yang memiliki id "text-utama" dan mengubah isinya
+      document.getElementById("text-utama").innerHTML = "Keren! Teksnya Sudah Berubah! 🚀";
+      
+      // 2. Memunculkan pesan pop-up notifikasi di browser
+      alert("Halo! Fungsi JavaScript berhasil dijalankan.");
+    }
+  </script>
+
 </body>
 </html>
