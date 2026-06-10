@@ -3,45 +3,132 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Belajar JavaScript Sederhana</title>
+  <title>Belajar JavaScript - Tambah Fitur</title>
   <style>
-    /* Gaya tampilan halaman (CSS) agar terlihat rapi */
+    /* Gaya Dasar Tema Terang (Default) */
     body {
-      font-family: sans-serif;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
       text-align: center;
-      margin-top: 100px;
-      background-color: #f4f4f9;
+      padding: 50px 20px;
+      background-color: #f8fafc;
+      color: #1e293b;
+      transition: background-color 0.3s, color 0.3s;
     }
+
+    /* Gaya untuk Tema Gelap (Dark Mode) */
+    body.dark-theme {
+      background-color: #0f172a;
+      color: #f8fafc;
+    }
+
+    .container {
+      max-width: 500px;
+      margin: 0 auto;
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+      transition: background-color 0.3s;
+    }
+
+    body.dark-theme .container {
+      background-color: #1e293b;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    }
+
+    h1 { margin-bottom: 20px; }
+    hr { margin: 30px 0; border: 0; border-top: 1px solid #e2e8f0; }
+    body.dark-theme hr { border-top: 1px solid #334155; }
+
+    /* Gaya Tombol dan Input */
     button {
       padding: 10px 20px;
-      font-size: 16px;
-      background-color: #007bff;
+      font-size: 14px;
+      font-weight: 600;
+      background-color: #3b82f6;
       color: white;
       border: none;
-      border-radius: 50px;
+      border-radius: 8px;
       cursor: pointer;
+      margin: 5px;
       transition: background 0.2s;
     }
-    button:hover {
-      background-color: #0056b3;
+    button:hover { background-color: #2563eb; }
+
+    .btn-theme { background-color: #64748b; }
+    .btn-theme:hover { background-color: #475569; }
+
+    input {
+      padding: 10px;
+      width: 80px;
+      font-size: 16px;
+      text-align: center;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      margin: 0 5px;
+      outline: none;
+    }
+    body.dark-theme input {
+      background-color: #334155;
+      color: white;
+      border-color: #475569;
+    }
+
+    #hasil {
+      font-size: 20px;
+      font-weight: bold;
+      color: #10b981;
+      margin-top: 15px;
     }
   </style>
 </head>
 <body>
 
-  <h1 id="text-utama">Halo, Selamat Datang!</h1>
-  <p>Klik tombol di bawah untuk melihat keajaiban JavaScript.</p>
-  
-  <button onclick="ubahTeks()">Klik Di Sini</button>
+  <div class="container">
+    <button class="btn-theme" onclick="gantiTema()">🌙 Ganti Tema</button>
+    
+    <hr>
+
+    <h1 id="teks-utama">Halo, Selamat Datang!</h1>
+    <button onclick="ubahTeks()">Klik Saya</button>
+
+    <hr>
+
+    <h3>Fitur Penjumlahan</h3>
+    <p>Masukkan angka di bawah ini:</p>
+    <div>
+      <input type="number" id="angka1" value="0">
+      <span>+</span>
+      <input type="number" id="angka2" value="0">
+    </div>
+    <button onclick="hitungPenjumlahan()" style="background-color: #10b981;">Hitung Hasil</button>
+    <div id="hasil">Hasil: 0</div>
+  </div>
 
   <script>
-    // Ini adalah fungsi JavaScript yang akan berjalan saat tombol diklik
+    // 1. Fungsi mengubah teks sambutan
     function ubahTeks() {
-      // 1. Mencari elemen HTML yang memiliki id "text-utama" dan mengubah isinya
-      document.getElementById("text-utama").innerHTML = "Keren! Teksnya Sudah Berubah! 🚀";
+      document.getElementById("teks-utama").innerHTML = "JavaScript itu Seru! 🚀";
+    }
+
+    // 2. Fungsi untuk menghitung penjumlahan angka input
+    function hitungPenjumlahan() {
+      // Mengambil nilai dari input kotak 1 dan kotak 2
+      // Menggunakan `Number()` agar teks input dibaca sebagai angka asli, bukan tulisan
+      let nilai1 = Number(document.getElementById("angka1").value);
+      let nilai2 = Number(document.getElementById("angka2").value);
       
-      // 2. Memunculkan pesan pop-up notifikasi di browser
-      alert("Halo! Fungsi JavaScript berhasil dijalankan.");
+      // Melakukan proses pertambahan
+      let total = nilai1 + nilai2;
+      
+      // Menampilkan hasil ke elemen HTML dengan id "hasil"
+      document.getElementById("hasil").innerHTML = "Hasil: " + total;
+    }
+
+    // 3. Fungsi untuk menyalakan/mematikan Dark Mode
+    function gantiTema() {
+      // `.classList.toggle` otomatis menambah atau menghapus class "dark-theme" di tag <body>
+      document.body.classList.toggle("dark-theme");
     }
   </script>
 
