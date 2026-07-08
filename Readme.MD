@@ -102,4 +102,4 @@ International companies care about your coding logic, but they also care about h
 
         Targeting countries with digital nomad visas or tech shortages (e.g., Germany, Japan, Singapore, Estonia).
 
-        Gaining 1–2 years of local full-stack experience first (or remote freelance experience) to prove to visa authorities that you are a highly skilled worker.
+        Gaining 1–2 years of local full-stack experience first (or remote freelance experience) to prove to visa authorities that you are a highly skilled worker. 
